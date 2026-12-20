@@ -1,0 +1,102 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#102b32"/><meta name="description" content="Guardiões do Planeta: aventura educativa 3D com 200 níveis, 16 habitats e downloads para Windows, Android 16, Linux, macOS, web e iOS."/><title>Wiki · Guardiões do Planeta</title><link rel="stylesheet" href="./site.css"/></head>
+  <body><header><div class="header-inner"><a class="brand" href="./index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37"/><circle cx="24" cy="24" r="4"/></svg><span>GUARDIÕES<small>DO PLANETA</small></span></a><nav aria-label="Navegação principal"><a href="./index.html" >Início</a><a href="./downloads.html" >Downloads</a><a href="./sobre.html" >Sobre</a><a href="./wiki.html" aria-current="page">Wiki</a><a href="./servidor.html" >Jogar online</a></nav><div class="header-actions"><a class="github-link" href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta">GitHub ↗</a><a class="small-play" href="./jogar/">Jogar →</a></div></div></header>
+  <main><section class="section page wiki-page">
+    <p class="eyebrow">GUIA DE CAMPO · VERSÃO 0.2.2</p>
+    <h1>Wiki</h1>
+    <p>Tudo o que você precisa saber para explorar, progredir e resolver os desafios de Guardiões do Planeta.</p>
+    <div class="wiki-layout">
+      <aside class="wiki-nav"><strong>Nesta página</strong>
+        <a href="#primeiros-passos">Primeiros passos</a><a href="#controles">Controles</a><a href="#progressao">Progressão</a><a href="#desafios">Desafios de campo</a><a href="#habitats">Atlas dos 16 habitats</a><a href="#graficos">Gráficos e desempenho</a><a href="#trilha">Trilha e áudio</a><a href="#salvamento">Salvamento e pacotes</a><a href="#plataformas">Plataformas</a><a href="#problemas">Solução de problemas</a><a href="#faq">Perguntas frequentes</a>
+      </aside>
+      <div class="wiki-content">
+        <h2 id="primeiros-passos">Primeiros passos</h2>
+        <ol class="steps">
+          <li><strong>Abra o jogo.</strong> O splash inicial verifica e baixa automaticamente os pacotes internos e os extras necessários.</li>
+          <li><strong>Aguarde o carregamento.</strong> Os pacotes ficam gravados em Cache Storage/IndexedDB e podem ser reutilizados offline nas próximas aberturas.</li>
+          <li><strong>Escolha a missão.</strong> Em <em>Menu → Trilha de níveis</em>, inicie a missão do nível atual e siga o sinal ampliado.</li>
+          <li><strong>Explore e conclua.</strong> A experiência e a missão concluída liberam o próximo nível; no nível 200, a missão final fica disponível até ser concluída.</li>
+        </ol>
+
+        <h2 id="controles">Controles</h2>
+        <p>Use teclado, controle compatível ou o joystick virtual exibido automaticamente em telas pequenas. O joystick também pode ser ligado em <em>Menu → Mostrar joystick</em>.</p>
+        <div class="table-wrap"><table class="controls-table"><thead><tr><th>Ação</th><th>Teclado</th><th>PlayStation</th><th>Xbox</th></tr></thead><tbody>
+    <tr><td>Mover</td><td>WASD ou setas</td><td>Analógico esquerdo</td><td>Analógico esquerdo</td></tr>
+    <tr><td>Girar câmera</td><td>Arrastar</td><td>Analógico direito</td><td>Analógico direito</td></tr>
+    <tr><td>Subir</td><td>Espaço ou Q</td><td>✕</td><td>A</td></tr>
+    <tr><td>Descer e pousar</td><td>Segurar Z</td><td>Segurar ○</td><td>Segurar B</td></tr>
+    <tr><td>Interagir</td><td>E</td><td>□</td><td>X</td></tr>
+    <tr><td>Embarcar/desembarcar</td><td>V</td><td>△</td><td>Y</td></tr>
+    <tr><td>Menu</td><td>M ou Esc</td><td>Options</td><td>Menu</td></tr>
+  </tbody></table></div>
+        <p class="note">Em dispositivos de toque, use o direcional ou analógico para navegar pelos menus e o botão de confirmação para selecionar. A Gamepad API pode exigir HTTPS fora de localhost.</p>
+
+        <h2 id="progressao">Progressão e missões</h2>
+        <div class="cards">
+          <article><h3>200 níveis</h3><p>Cada nível tem uma missão própria. Provas de nível aparecem a cada cinco etapas e a experiência acumulada libera o próximo desafio.</p></article>
+          <article><h3>Cutscenes</h3><p>Uma cutscene é exibida a cada quatro níveis concluídos (4, 8, 12…). O registro fica salvo para não repetir marcos já vistos.</p></article>
+          <article><h3>Missões de campo</h3><p>Resgates, medições, passagens, amostragens e navegação fazem parte das rotas e rendem experiência, créditos e progresso.</p></article>
+          <article><h3>Equipe e veículos</h3><p>Escolha entre 8 personagens e 7 veículos, personalize cores de uniforme/veículo e três opções de acessórios salvas no progresso.</p></article>
+        </div>
+
+        <h2 id="desafios">Desafios de campo</h2>
+        <p>São 10 modalidades educativas com dificuldade progressiva. Aproxime-se de uma barreira e pressione <kbd>E</kbd> ou use o botão de interação para começar.</p>
+        <div class="cards mini-cards"><article class="mini-card"><span class="num">01</span><h3>Memória de sinais</h3><p>Observe e repita sequências de setas.</p></article><article class="mini-card"><span class="num">02</span><h3>Cálculo de amostras</h3><p>Multiplique amostras por coleta em poucos segundos.</p></article><article class="mini-card"><span class="num">03</span><h3>Classificação de campo</h3><p>Separe o elemento que pertence à categoria indicada.</p></article><article class="mini-card"><span class="num">04</span><h3>Padrão de sensores</h3><p>Descubra o próximo valor de uma sequência numérica.</p></article><article class="mini-card"><span class="num">05</span><h3>Navegação por grade</h3><p>Escolha a direção que leva até a célula marcada.</p></article><article class="mini-card"><span class="num">06</span><h3>Calibração de sensor</h3><p>Ajuste o controle deslizante até o valor-alvo.</p></article><article class="mini-card"><span class="num">07</span><h3>Ordenação de medidas</h3><p>Organize números da menor para a maior.</p></article><article class="mini-card"><span class="num">08</span><h3>Gestão de energia</h3><p>Calcule a carga restante após três leituras.</p></article><article class="mini-card"><span class="num">09</span><h3>Distância de rota</h3><p>Some deslocamentos leste e norte em uma rota.</p></article><article class="mini-card"><span class="num">10</span><h3>Média de amostras</h3><p>Calcule a média de três medições.</p></article></div>
+
+        <h2 id="habitats">Atlas dos 16 habitats</h2>
+        <p>Explore biomas terrestres, costeiros, oceânicos e aéreos. Cada habitat tem paleta, relevo, barreira e tarefas próprias.</p>
+        <div class="table-wrap"><table class="habitat-table"><thead><tr><th>#</th><th>Habitat</th><th>Tipo</th><th>Nota de campo</th></tr></thead><tbody><tr><td>01</td><td><strong>Costa Esmeralda</strong></td><td>Praia</td><td>A faixa entre o mar e a terra abriga animais adaptados às marés. Observe as mudanças na linha d’água.</td></tr><tr><td>02</td><td><strong>Floresta Nebulosa</strong></td><td>Floresta</td><td>A umidade da neblina favorece musgos e epífitas. A copa da floresta abriga diferentes comunidades.</td></tr><tr><td>03</td><td><strong>Dunas de Âmbar</strong></td><td>Deserto</td><td>O vento transporta grãos e modifica as dunas. A vegetação ajuda a estabilizar parte da areia.</td></tr><tr><td>04</td><td><strong>Cidade Jardim</strong></td><td>Cidade</td><td>Árvores urbanas oferecem sombra e ajudam a reduzir o calor nas ruas.</td></tr><tr><td>05</td><td><strong>Oceano Coral</strong></td><td>Oceano</td><td>Recifes oferecem abrigo a muitos organismos. A qualidade da água influencia sua saúde.</td></tr><tr><td>06</td><td><strong>Geleiras Aurora</strong></td><td>Gelo</td><td>Geleiras são massas de gelo que se movem lentamente sob o próprio peso.</td></tr><tr><td>07</td><td><strong>Rio das Bromélias</strong></td><td>Rio</td><td>Rios transportam água e sedimentos. A vegetação das margens ajuda a conter a erosão.</td></tr><tr><td>08</td><td><strong>Savana Dourada</strong></td><td>Savana</td><td>A savana combina gramíneas e árvores espaçadas. A chuva varia ao longo do ano.</td></tr><tr><td>09</td><td><strong>Arquipélago Lunar</strong></td><td>Ilhas</td><td>Ilhas próximas podem compartilhar espécies, mas a distância também favorece diferenças.</td></tr><tr><td>10</td><td><strong>Metrópole das Colinas</strong></td><td>Cidade</td><td>A permeabilidade do solo urbano influencia o caminho da água da chuva.</td></tr><tr><td>11</td><td><strong>Recife Luminoso</strong></td><td>Oceano</td><td>Alguns organismos marinhos produzem luz. Outros refletem a luz disponível.</td></tr><tr><td>12</td><td><strong>Montanhas de Cristal</strong></td><td>Gelo</td><td>Temperatura e altitude influenciam a formação e a permanência da neve.</td></tr><tr><td>13</td><td><strong>Arquipélago Vulcânico</strong></td><td>Vulcânico</td><td>Ilhas vulcânicas nascem do encontro entre magma e água. O relevo muda a cada erupção.</td></tr><tr><td>14</td><td><strong>Manguezal das Marés</strong></td><td>Manguezal</td><td>As raízes do mangue protegem a costa e servem de berçário para muitas espécies.</td></tr><tr><td>15</td><td><strong>Vale dos Cristais</strong></td><td>Cristal</td><td>Cristais crescem em cavidades com água e minerais. A luz revela suas faces e cores.</td></tr><tr><td>16</td><td><strong>Campos das Nuvens</strong></td><td>Aéreo</td><td>Campos elevados ficam acima das nuvens e recebem ventos fortes. A neblina alimenta a vegetação.</td></tr></tbody></table></div>
+
+        <h2 id="graficos">Gráficos e desempenho</h2>
+        <div class="compare">
+          <div><h3>Estável (padrão)</h3><p>Preset leve e compatível, com limite de pixel ratio 0,85. Indicado para celulares, notebooks e WebViews mais modestos. Mantém o mundo 3D e a jogabilidade completos.</p></div>
+          <div><h3>Pesado (opcional)</h3><p>Ative em <em>Menu → Gráficos: pesados</em>. Adiciona shaders GLSL de céu dinâmico, névoa volumétrica, color grading, oclusão de ambiente, Bloom, profundidade de campo, sombras suaves direcionais, ciclo dia/noite/chuva/vento, ondas e estados do mar, partículas com colisão no terreno e materiais PBR com mapas procedurais.</p></div>
+        </div>
+        <p class="note">Se houver queda de quadros, volte ao preset estável. Em Android, atualize o Android System WebView para melhor desempenho com WebGL 2.</p>
+
+        <h2 id="trilha">Trilha e áudio</h2>
+        <p>O jogo inclui 16 trilhas originais em loop, efeitos de ambiente e um álbum para ouvir no menu. O áudio pode ser ligado ou desligado em <em>Menu → áudio</em>. O narrador “Ouvir guia” usa a voz do dispositivo/navegador quando disponível.</p>
+        <p>Os pacotes <strong>completos</strong> (“com mais MBs”) usam a mesma trilha renderizada em 8 ciclos por faixa, deixando os arquivos de áudio e os pacotes das plataformas maiores.</p>
+
+        <h2 id="salvamento">Salvamento, pacotes e saída segura</h2>
+        <ul class="check-list">
+          <li>O progresso, ajustes, expedições, gráficos, trilha e controles são salvos em <code>localStorage</code> e espelhados em IndexedDB/Preferences.</li>
+          <li>O salvamento automático ocorre a cada 15 segundos e ao minimizar ou sair.</li>
+          <li>No diálogo “Deseja sair?”, <strong>Sim, salvar e sair</strong> grava antes de fechar; <strong>Cancelar</strong> restaura exatamente a tela e o estado anteriores.</li>
+          <li>Os pacotes internos e extras são baixados no splash, gravados em Cache Storage/IndexedDB e carregados offline nas próximas aberturas.</li>
+          <li>Limpar os dados do navegador ou do aplicativo remove o progresso local. A tela de carregamento solicita persistência de armazenamento quando o navegador permite.</li>
+        </ul>
+
+        <h2 id="plataformas">Plataformas e instalação</h2>
+        <div class="cards">
+          <article><h3>Windows</h3><p>Execute o instalador NSIS, escolha a pasta e os atalhos e conclua. O jogo não abre automaticamente. Desinstale pelo menu Iniciar ou Configurações.</p></article>
+          <article><h3>Android</h3><p>Baixe o APK Android 16, permita a instalação de fontes desconhecidas se solicitado e toque em Instalar. Requer Android 7.0+.</p></article>
+          <article><h3>Linux</h3><p>Use o AppImage (<code>chmod +x</code> e execute) ou instale o <code>.deb</code> com <code>sudo apt install ./arquivo.deb</code>. Atalhos são criados no menu de aplicativos.</p></article>
+          <article><h3>macOS e iOS</h3><p>Use o ZIP de navegador para macOS. Pacotes nativos macOS (<code>.pkg</code>) e iOS são gerados no workflow do GitHub em macOS com Xcode.</p></article>
+          <article><h3>Web / itch.io</h3><p>Hospede o ZIP HTML5 em qualquer servidor estático ou envie ao itch.io. O site do projeto também pode ser publicado no GitHub Pages.</p></article>
+          <article><h3>Offline</h3><p>Após o primeiro carregamento completo dos pacotes, o jogo pode abrir sem internet; os dados ficam no armazenamento do dispositivo.</p></article>
+        </div>
+
+        <h2 id="problemas">Solução de problemas</h2>
+        <ul class="faq">
+          <li><strong>O jogo não carrega o mundo 3D no Android.</strong> Atualize o Android System WebView/Chrome e verifique se o aparelho oferece WebGL 2. Reduza para o preset estável.</li>
+          <li><strong>Não há som.</strong> Ative o áudio no menu e interaja com a página uma vez; navegadores bloqueiam reprodução automática antes de um toque ou clique.</li>
+          <li><strong>O Windows exibe aviso do SmartScreen.</strong> O instalador não é assinado digitalmente. Clique em “Mais informações” e confirme a execução.</li>
+          <li><strong>O AppImage não abre.</strong> Dê permissão de execução com <code>chmod +x</code>. Em sistemas sem FUSE, instale o pacote <code>.deb</code> ou use <code>--appimage-extract-and-run</code>.</li>
+          <li><strong>O progresso desapareceu.</strong> Verifique se os dados do navegador/aplicativo foram limpos ou se outro perfil/dispositivo está sendo usado. O salvamento é local, não em nuvem.</li>
+          <li><strong>Pacotes não baixam.</strong> Confirme a conexão no splash e tente novamente; os pacotes essenciais têm cópia embutida de fallback quando disponível.</li>
+        </ul>
+
+        <h2 id="faq">Perguntas frequentes</h2>
+        <ul class="faq">
+          <li><strong>Qual a diferença entre o pacote padrão e o completo?</strong> O completo usa a trilha estendida em 8 ciclos, gerando arquivos maiores (“com mais MBs”). O jogo e o conteúdo são os mesmos.</li>
+          <li><strong>O jogo funciona offline?</strong> Sim, depois que o splash baixa e grava os pacotes no dispositivo.</li>
+          <li><strong>Preciso de conta?</strong> Não. O progresso fica salvo localmente no dispositivo.</li>
+          <li><strong>Onde baixo todas as versões?</strong> Na página <a href="./downloads.html">Downloads</a> e na seção de releases do repositório <a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta/releases">GuardioesdoPlaneta</a> no GitHub.</li>
+        </ul>
+        <div class="cta-band">
+          <div><p class="eyebrow">BONS ESTUDOS E BOA EXPEDIÇÃO</p><h2>Volte ao jogo quando quiser.</h2></div>
+          <div class="actions"><a class="primary" href="./jogar/">Jogar agora →</a><a class="secondary" href="./downloads.html">Downloads</a></div>
+        </div>
+      </div>
+    </div>
+  </section></main><footer><div><strong>✳ Guardiões do Planeta</strong><br/><span>Projeto de aventura educativa · v0.2.2</span></div><div class="footer-links"><a href="./downloads.html">Downloads</a><a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta/releases">Releases v0.2.2</a><a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta">GitHub ↗</a><span>Feito com Three.js, TypeScript e software livre.</span></div></footer></body></html>

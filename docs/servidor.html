@@ -1,0 +1,86 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#102b32"/><meta name="description" content="Guardiões do Planeta: aventura educativa 3D com 200 níveis, 16 habitats e downloads para Windows, Android 16, Linux, macOS, web e iOS."/><title>Jogar online · Guardiões do Planeta</title><link rel="stylesheet" href="./site.css"/></head>
+  <body><header><div class="header-inner"><a class="brand" href="./index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37"/><circle cx="24" cy="24" r="4"/></svg><span>GUARDIÕES<small>DO PLANETA</small></span></a><nav aria-label="Navegação principal"><a href="./index.html" >Início</a><a href="./downloads.html" >Downloads</a><a href="./sobre.html" >Sobre</a><a href="./wiki.html" >Wiki</a><a href="./servidor.html" aria-current="page">Jogar online</a></nav><div class="header-actions"><a class="github-link" href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta">GitHub ↗</a><a class="small-play" href="./jogar/">Jogar →</a></div></div></header>
+  <main><section class="section page">
+    <p class="eyebrow">SERVIDOR PRIVADO · WEBASSEMBLY</p>
+    <h1>Jogar online</h1>
+    <p>Jogue direto no navegador, sem itch.io e sem instalar nada, usando o build web do próprio jogo (HTML + CSS + JavaScript/TypeScript compilado pelo Vite). O site inclui um inicializador em <strong>WebAssembly</strong> e um servidor privado em Node.js para hospedar a experiência na sua máquina, rede local ou servidor com HTTPS.</p>
+    <div class="wasm-launcher" id="wasm-launcher">
+      <div>
+        <p class="eyebrow">INICIALIZADOR WEBASSEMBLY</p>
+        <h2>Verificar o servidor e liberar o jogo</h2>
+        <p class="wasm-status" id="wasm-status" data-state="loading">Carregando módulo Wasm...</p>
+        <div class="actions">
+          <button type="button" class="primary" id="wasm-start" disabled>Iniciar expedição no navegador →</button>
+          <a class="secondary" href="./jogar/">Abrir o jogo diretamente</a>
+        </div>
+      </div>
+      <pre class="code-block"><code id="wasm-log">wasm: aguardando…</code></pre>
+    </div>
+    <script type="module">
+      const statusEl=document.getElementById('wasm-status');
+      const logEl=document.getElementById('wasm-log');
+      const startEl=document.getElementById('wasm-start');
+      (async function(){
+        const lines=[];
+        const update=function(text,state){
+          statusEl.textContent=text;
+          statusEl.dataset.state=state;
+          logEl.textContent=lines.join('\n');
+        };
+        try{
+          lines.push('GET ./wasm/guardioes-bootstrap.wasm');
+          const response=await fetch('./wasm/guardioes-bootstrap.wasm',{cache:'no-store'});
+          if(!response.ok)throw new Error('HTTP '+response.status+' ao carregar o módulo Wasm');
+          const bytes=await response.arrayBuffer();
+          const header=new Uint8Array(bytes);
+          if(header.length<8||header[0]!==0||header[1]!==97||header[2]!==115||header[3]!==109)throw new Error('Arquivo Wasm inválido');
+          const result=await WebAssembly.instantiate(bytes,{});
+          const exp=result.instance.exports;
+          if(typeof exp.ready!=='function'||typeof exp.game_version!=='function')throw new Error('Exportações Wasm ausentes');
+          const ready=exp.ready();
+          const version=exp.game_version();
+          const text='0.'+(version>>8)+'.'+(version&255);
+          lines.push('wasm: instanciado ('+bytes.byteLength+' bytes)');
+          lines.push('ready='+ready+' game_version='+text);
+          if(ready!==1)throw new Error('Módulo Wasm não confirmou ready()');
+          if(version!==514)throw new Error('Versão do Wasm ('+text+') diferente da 0.2.2');
+          update('Módulo Wasm validado · versão '+text+' pronta para jogar.','ready');
+          startEl.disabled=false;
+          startEl.addEventListener('click',function(){window.location.href='./jogar/';});
+        }catch(error){
+          lines.push('erro: '+error.message);
+          update('Não foi possível validar o Wasm: '+error.message+'. Use o acesso direto ao build web.','error');
+        }
+      })();
+    </script>
+    <div class="split">
+      <div>
+        <h2>Como funciona o servidor privado</h2>
+        <ol class="steps">
+          <li><strong>Build do jogo:</strong> <code>npm.cmd run site</code> gera o site em <code>build/pages</code>, incluindo o jogo em <code>build/pages/jogar/</code> e o módulo Wasm em <code>build/pages/wasm/guardioes-bootstrap.wasm</code>.</li>
+          <li><strong>Inicializador Wasm:</strong> antes de abrir o jogo, a página instancia o módulo WebAssembly de bootstrap, que confirma versão/ambiente e libera o carregamento do bundle JS/TS do jogo.</li>
+          <li><strong>Servidor privado:</strong> execute <code>node server/private-server.mjs</code> na raiz do projeto. Por padrão ele escuta apenas em <code>127.0.0.1:8787</code> e serve <code>build/pages</code>.</li>
+          <li><strong>Acesso opcional com token:</strong> defina <code>PRIVATE_SERVER_TOKEN=seu-token</code> para exigir <code>?token=seu-token</code> na primeira visita; o servidor grava um cookie <code>HttpOnly</code> e protege o site e o jogo.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Comandos úteis</h3>
+        <pre class="code-block"><code>npm.cmd test
+npm.cmd run site
+node server/private-server.mjs
+
+# porta/rede personalizadas
+HOST=0.0.0.0 PORT=8787 node server/private-server.mjs</code></pre>
+        <p class="note">No PowerShell, use <code>$env:PORT=8787; node server/private-server.mjs</code>. Para publicar na internet, coloque um proxy reverso HTTPS (Caddy, Nginx ou Cloudflare Tunnel) na frente do servidor privado.</p>
+      </div>
+    </div>
+
+    <h2>Por que WebAssembly?</h2>
+    <div class="cards">
+      <article><h3>Inicialização verificada</h3><p>O módulo Wasm é carregado e validado pelo navegador antes do jogo; se o módulo não carregar, a página oferece o acesso direto ao build web.</p></article>
+      <article><h3>Sem dependência do itch.io</h3><p>O jogo é servido diretamente pelo seu domínio/servidor privado ou pelo GitHub Pages, sem upload para a loja itch.io.</p></article>
+      <article><h3>Feito a partir do JS/TS do jogo</h3><p>O bundle web é exatamente o compilado TypeScript/Three.js do projeto. O módulo Wasm complementa o bootstrap e o diagnóstico do servidor privado; a lógica 3D continua rodando no WebGL 2 do navegador, que é o caminho suportado por Three.js.</p></article>
+      <article><h3>Offline depois do primeiro acesso</h3><p>Os pacotes baixados no splash ficam em Cache Storage/IndexedDB e o progresso fica salvo localmente no dispositivo.</p></article>
+    </div>
+    <aside class="notice">Nota técnica: Three.js, DOM e WebGL rodam em JavaScript/TypeScript no navegador. O WebAssembly neste projeto é usado como módulo de bootstrap/verificação do servidor privado, não como substituto do runtime WebGL. O código e os assets desta página também estão disponíveis em <a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta/releases">fernandocostadarocha/GuardioesdoPlaneta/releases</a>.</aside>
+  </section></main><footer><div><strong>✳ Guardiões do Planeta</strong><br/><span>Projeto de aventura educativa · v0.2.2</span></div><div class="footer-links"><a href="./downloads.html">Downloads</a><a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta/releases">Releases v0.2.2</a><a href="https://github.com/fernandocostadarocha/GuardioesdoPlaneta">GitHub ↗</a><span>Feito com Three.js, TypeScript e software livre.</span></div></footer></body></html>
