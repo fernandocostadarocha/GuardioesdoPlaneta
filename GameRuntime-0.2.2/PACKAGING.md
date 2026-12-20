@@ -16,7 +16,7 @@ Os arquivos de saída ficam na pasta local de compilação, fora do OneDrive. No
 
 `npm.cmd run itch` gera `release/guardioes-itch.zip`. Envie o ZIP como jogo HTML5 ao itch.io ou use o próprio site/servidor privado sem itch.io. Para GitHub Pages, publique o conteúdo de `build/pages` (o site já aponta para releases em `https://github.com/<repositorio>/releases`).
 
-Os links de downloads usam o repositório definido em `SITE_REPOSITORY` (ou `GITHUB_REPOSITORY`); sem variável, o padrão é `larissamariana-sudo/guardioesdoplaneta`. A release deve usar a tag `v0.2.2` e conter os arquivos com os nomes exibidos na página de downloads.
+Os links de downloads usam o repositório definido em `SITE_REPOSITORY` (ou `GITHUB_REPOSITORY`); sem variável, o padrão é `fernandocostadarocha/GuardioesdoPlaneta`. A release deve usar a tag `v0.2.2` e conter os arquivos com os nomes exibidos na página de downloads.
 
 ## Android
 

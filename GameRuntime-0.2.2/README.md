@@ -13,7 +13,7 @@ node server/private-server.mjs
 
 Abra `http://127.0.0.1:8787/` (ou `/servidor.html`) para validar o módulo Wasm `build/pages/wasm/guardioes-bootstrap.wasm` e iniciar o jogo servido pelo próprio projeto, sem itch.io. Para exigir token na primeira visita, defina `PRIVATE_SERVER_TOKEN=seu-token` e abra `http://127.0.0.1:8787/?token=seu-token`; o servidor grava um cookie `HttpOnly`. Em produção, use um proxy reverso HTTPS.
 
-O site usa por padrão o repositório `larissamariana-sudo/guardioesdoplaneta` para os links diretos de downloads; defina `SITE_REPOSITORY=usuario/repositorio` (ou `GITHUB_REPOSITORY` no GitHub Actions) para apontar para outro repositório.
+O site usa por padrão o repositório `fernandocostadarocha/GuardioesdoPlaneta` para os links diretos de downloads; defina `SITE_REPOSITORY=usuario/repositorio` (ou `GITHUB_REPOSITORY` no GitHub Actions) para apontar para outro repositório.
 
 ## Publicar builds nas releases
 

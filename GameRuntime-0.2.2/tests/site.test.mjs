@@ -4,7 +4,7 @@ import {renderSite} from '../website/layout.mjs';
 import {makeBootstrapWasm} from '../scripts/build-wasm.mjs';
 
 test('website completo com páginas, links diretos para releases e inicializador Wasm',async()=>{
-  const repository='larissamariana-sudo/guardioesdoplaneta';
+  const repository='fernandocostadarocha/GuardioesdoPlaneta';
   const {bytes,versionNumber}=makeBootstrapWasm('0.2.2');
   assert.equal(versionNumber,514);
   const {instance}=await WebAssembly.instantiate(bytes,{});

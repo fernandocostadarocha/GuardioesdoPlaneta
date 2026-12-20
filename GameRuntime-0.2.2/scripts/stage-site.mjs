@@ -3,7 +3,7 @@ import {resolve,join} from 'node:path';
 import {renderSite} from '../website/layout.mjs';
 import {buildWasm} from './build-wasm.mjs';
 
-const DEFAULT_REPOSITORY='larissamariana-sudo/guardioesdoplaneta';
+const DEFAULT_REPOSITORY='fernandocostadarocha/GuardioesdoPlaneta';
 const out=resolve('build/pages');
 if(out!==join(resolve('build'),'pages'))throw Error('Diretório de saída inválido.');
 await rm(out,{recursive:true,force:true});
