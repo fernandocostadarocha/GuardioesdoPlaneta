@@ -1,7 +1,5 @@
 appId: com.guardioes.planeta
 productName: Guardiões do Planeta
-description: Aventura educativa 3D em português com 200 níveis, 16 habitats e 10 desafios de campo.
-copyright: Copyright 2026 Fernando da Rocha da Costa
 artifactName: "Guardioes-do-Planeta-${version}-${arch}.${ext}"
 directories:
   output: release/desktop
