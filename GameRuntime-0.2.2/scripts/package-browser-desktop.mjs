@@ -29,7 +29,7 @@ function ar(name,data){
   const header=(name+'/').padEnd(16)+'0'.padEnd(12)+'0'.padEnd(6)+'0'.padEnd(6)+'100644'.padEnd(8)+String(data.length).padEnd(10)+'\x60\n';
   return Buffer.concat([Buffer.from(header),data,Buffer.alloc(data.length%2,10)]);
 }
-const control=file('./control','Package: guardioes-do-planeta\nVersion: 0.2.2\nArchitecture: all\nMaintainer: Guardiões do Planeta <maintainers@example.com>\nDepends: xdg-utils\nDescription: Aventura educativa 3D no navegador\n');
+const control=file('./control','Package: guardioes-do-planeta\nVersion: 0.2.2\nArchitecture: all\nMaintainer: Fernando da Rocha da Costa <https://github.com/fernandocostadarocha>\nDepends: xdg-utils\nDescription: Aventura educativa 3D no navegador\n');
 const debData=[
   file('./opt/guardioes-do-planeta/guardioes-portatil.html',html),
   file('./usr/bin/guardioes-do-planeta','#!/bin/sh\nexec xdg-open /opt/guardioes-do-planeta/guardioes-portatil.html\n',0o755),

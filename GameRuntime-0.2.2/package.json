@@ -4,6 +4,19 @@
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
+  "description": "Aventura educativa 3D em português com 200 níveis, 16 habitats e 10 desafios de campo.",
+  "author": {
+    "name": "Fernando da Rocha da Costa",
+    "url": "https://github.com/fernandocostadarocha"
+  },
+  "homepage": "https://github.com/fernandocostadarocha/GuardioesdoPlaneta",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fernandocostadarocha/GuardioesdoPlaneta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fernandocostadarocha/GuardioesdoPlaneta/issues"
+  },
   "scripts": {
     "predev": "node scripts/build-pack.mjs",
     "dev": "vite --host 127.0.0.1",

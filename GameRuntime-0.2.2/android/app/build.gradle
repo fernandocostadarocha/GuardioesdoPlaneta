@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        guardioes {
+            storeFile file('../release/guideoes-release.keystore')
+            storePassword 'guardioes2026'
+            keyAlias 'guardioes'
+            keyPassword 'guardioes2026'
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.guardioes
+        }
         release {
+            signingConfig signingConfigs.guardioes
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
