@@ -22,12 +22,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: GameRuntime-0.2.2/package-lock.json
       - run: npm ci
+        working-directory: GameRuntime-0.2.2
       - run: npm run site
+        working-directory: GameRuntime-0.2.2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/pages
+          path: GameRuntime-0.2.2/build/pages
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
