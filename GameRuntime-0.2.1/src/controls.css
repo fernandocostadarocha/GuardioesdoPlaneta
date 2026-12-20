@@ -1,0 +1,8 @@
+#virtual-controls{position:absolute;inset:0;pointer-events:none}
+#stick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:clamp(100px,22vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(18,59,71,.48);border:2px solid rgba(215,246,232,.55);box-shadow:inset 0 0 0 12px rgba(22,72,80,.18);pointer-events:auto;touch-action:none;user-select:none}
+#stick-knob{position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:#76dfc5;border:2px solid #d2f8e6;box-shadow:0 3px 9px #123b4780;pointer-events:none}
+.flight-buttons{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.flight-buttons button{pointer-events:auto;touch-action:none;user-select:none;width:48px;height:48px;border:1px solid #8bd6c5;border-radius:15px;background:#184753dd;color:#eff8ed;font-size:23px;font-weight:800}
+.flight-buttons button.pressed{background:#50bfa8;color:#103845}
+#hud:has(#virtual-controls:not([hidden])) .bottom{left:auto;right:18px;bottom:84px}
+@media(max-width:700px){#hud:has(#virtual-controls:not([hidden])) .bottom{right:18px;bottom:85px}}

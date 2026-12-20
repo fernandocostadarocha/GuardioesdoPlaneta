@@ -1,0 +1,37 @@
+{
+  "default": "modest",
+  "tiers": {
+    "modest": {
+      "label": "Estável",
+      "bloom": false,
+      "ambientOcclusion": false,
+      "colorGrading": false,
+      "depthOfField": false,
+      "softShadows": false,
+      "volumetricFog": false,
+      "weather": false,
+      "directionalLights": false,
+      "dayNight": false,
+      "rain": false,
+      "wind": false,
+      "seaState": false,
+      "pixelRatioCap": 0.85
+    },
+    "heavy": {
+      "label": "Pesado",
+      "bloom": true,
+      "ambientOcclusion": true,
+      "colorGrading": true,
+      "depthOfField": true,
+      "softShadows": true,
+      "volumetricFog": true,
+      "weather": true,
+      "directionalLights": true,
+      "dayNight": true,
+      "rain": true,
+      "wind": true,
+      "seaState": true,
+      "pixelRatioCap": 1.5
+    }
+  }
+}

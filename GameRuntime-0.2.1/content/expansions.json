@@ -1,0 +1,5 @@
+[
+ {"id":"recifes","destination":4,"title":"Sentinelas do Recife","color":4266943,"caption":"Uma expedição ao jardim de corais.","question":"O que ajuda a proteger um recife?","answers":["Evitar tocar nos corais","Quebrar os corais","Lançar resíduos"],"correct":0},
+ {"id":"floresta","destination":1,"title":"Diário da Neblina","color":4447824,"caption":"Uma jornada pelas copas úmidas.","question":"O que ajuda a reduzir a erosão nas margens?","answers":["Retirar toda a vegetação","Manter a vegetação","Cobrir tudo com concreto"],"correct":1},
+ {"id":"aurora","destination":5,"title":"Arquivo da Aurora","color":10144255,"caption":"Uma travessia pelos campos de gelo.","question":"O que é uma geleira?","answers":["Uma corrente quente","Uma duna de areia","Uma massa de gelo em movimento"],"correct":2}
+]

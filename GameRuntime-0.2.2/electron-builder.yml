@@ -1,0 +1,35 @@
+appId: com.guardioes.planeta
+productName: Guardiões do Planeta
+artifactName: "Guardioes-do-Planeta-${version}-${arch}.${ext}"
+directories:
+  output: release/desktop
+files:
+  - desktop/main.cjs
+  - desktop/preload.cjs
+  - package.json
+extraResources:
+  - from: build/web
+    to: web
+  - from: desktop/linux-shortcuts.sh
+    to: linux-shortcuts.sh
+win:
+  target: nsis
+  icon: content/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  runAfterFinish: false
+  createDesktopShortcut: false
+  include: desktop/installer-shortcut.nsh
+  useZip: true
+  differentialPackage: false
+mac:
+  target: pkg
+  icon: content/icon.png
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Education
+  icon: content/icon.png
+  maintainer: Guardiões do Planeta <maintainers@example.com>

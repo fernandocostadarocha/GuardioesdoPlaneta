@@ -1,0 +1,151 @@
+name: Build platform packages
+on:
+  workflow_dispatch:
+    inputs:
+      pack_base_url:
+        description: HTTPS URL of expedition-pack directory (optional bundled mirror if empty)
+        required: false
+        type: string
+      ms_identity:
+        description: Reserved Microsoft Store package identity (optional)
+        required: false
+        type: string
+      ms_publisher:
+        description: Microsoft Store publisher identity
+        required: false
+        type: string
+      ms_display:
+        description: Microsoft Store publisher display name
+        required: false
+        type: string
+  push:
+    tags: ['v*']
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+          - os: macos-latest
+            target: mac
+          - os: ubuntu-latest
+            target: linux
+    runs-on: ${{ matrix.os }}
+    env:
+      VITE_PACK_BASE_URL: ${{ inputs.pack_base_url || vars.PACK_BASE_URL }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run stage:native
+      - if: matrix.target != 'mac'
+        run: npx electron-builder --${{ matrix.target }} --publish never
+      - if: matrix.target == 'mac'
+        run: npx electron-builder --mac --x64 --arm64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.target }}
+          path: |
+            release/desktop/*.exe
+            release/desktop/*.dmg
+            release/desktop/*.pkg
+            release/desktop/*.AppImage
+            release/desktop/*.deb
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    env:
+      VITE_PACK_BASE_URL: ${{ inputs.pack_base_url || vars.PACK_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-34" "platforms;android-36" "build-tools;35.0.0"
+      - run: npm ci
+      - run: npm run build
+      - run: npm run stage:native
+      - run: if [ ! -d android ]; then npx cap add android; fi
+        shell: bash
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew
+      - run: ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../guardioes-android6-plus.apk
+        working-directory: android
+      - run: ./gradlew assembleDebug -PmodernAndroid=true && cp app/build/outputs/apk/debug/app-debug.apk ../guardioes-android16.apk
+        working-directory: android
+      - run: ./gradlew bundleRelease && cp app/build/outputs/bundle/release/app-release.aab ../guardioes-android-legacy-unsigned.aab
+        working-directory: android
+      - run: ./gradlew bundleRelease -PmodernAndroid=true && cp app/build/outputs/bundle/release/app-release.aab ../guardioes-android16-unsigned.aab
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apks
+          path: guardioes-android*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-store-bundles-unsigned
+          path: guardioes-android*.aab
+          if-no-files-found: error
+  ios:
+    runs-on: macos-latest
+    env:
+      VITE_PACK_BASE_URL: ${{ inputs.pack_base_url || vars.PACK_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run stage:native
+      - run: if [ ! -d ios ]; then npx cap add ios; fi
+        shell: bash
+      - run: npx cap sync ios
+      - name: Build unsigned iPhone and iPad app
+        run: |
+          if [ -d ios/App/App.xcworkspace ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build
+          else
+            xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build
+          fi
+          cd build/ios/Build/Products/Release-iphoneos
+          zip -r -q "$GITHUB_WORKSPACE/guardioes-ios-unsigned.zip" App.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-app
+          path: guardioes-ios-unsigned.zip
+          if-no-files-found: error
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run itch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itch-html5
+          path: release/guardioes-itch.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages-site
+          path: build/web

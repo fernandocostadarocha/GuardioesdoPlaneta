@@ -1,0 +1,18 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve,basename} from 'node:path';
+const dist=resolve('dist');
+let html=await readFile(resolve(dist,'index.html'),'utf8');
+const script=html.match(/<script[^>]*src="([^"]+)"[^>]*><\/script>/);
+const style=html.match(/<link[^>]*href="([^"]+\.css)"[^>]*>/);
+if(!script||!style)throw Error('Execute npm run build antes de gerar a versão portátil.');
+const js=await readFile(resolve(dist,'assets',basename(script[1])),'utf8');
+const css=(await readFile(resolve(dist,'assets',basename(style[1])),'utf8')).replace(/@import[^;]+;/g,'');
+const packDir=resolve(dist,'expedition-pack');
+const manifest=JSON.parse(await readFile(resolve(packDir,'manifest.json'),'utf8'));
+const paths=['manifest.json',...manifest.required.map(f=>f.path),...manifest.packs.flatMap(p=>p.files.map(f=>f.path))];
+const embedded={};
+for(const path of paths)embedded[path]=(await readFile(resolve(packDir,path))).toString('base64');
+html=html.replace(script[0],()=>'<script>window.__OFFLINE_PACK__='+JSON.stringify(embedded)+'</script><script type="module">'+js.replace(/<\/script/gi,'<\\/script')+'</script>');
+html=html.replace(style[0],()=>'<style>'+css+'</style>');
+await writeFile(resolve(dist,'guardioes-portatil.html'),html);
+console.log('Versão portátil criada em dist/guardioes-portatil.html');

@@ -1,0 +1,17 @@
+﻿
+
+    Diretório: C:\Tools
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        19/12/2026     21:23                .temp                                                                
+d-----        19/12/2026     21:21                build-tools                                                          
+d-----        19/12/2026     21:14                cmdline-tools                                                        
+d-----        19/12/2026     21:19                licenses                                                             
+d-----        19/12/2026     21:23                platform-tools                                                       
+d-----        19/12/2026     21:23                platforms                                                            
+-a----        19/12/2026     21:11      153583359 cmdtools.zip                                                         
+-a----        19/12/2026     21:21       84097081 jdk17.tar.gz                                                         
+
+

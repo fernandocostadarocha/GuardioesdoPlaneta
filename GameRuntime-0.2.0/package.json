@@ -1,0 +1,30 @@
+{
+  "name": "guardioes-do-planeta",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-pack.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/build-pack.mjs",
+    "build": "tsc --noEmit && vite build",
+    "portable": "npm run build && node scripts/standalone.mjs",
+    "desktop:browser": "npm run portable && node scripts/package-browser-desktop.mjs",
+    "stage:web": "node scripts/stage-web.mjs",
+    "site": "npm run build && npm run stage:web && node scripts/stage-site.mjs",
+    "site:preview": "vite preview --outDir build/pages --host 127.0.0.1",
+    "stage:native": "node scripts/stage-web.mjs --native",
+    "itch": "npm run build && npm run stage:web && node scripts/zip-web.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "soundtrack": "node scripts/render-soundtrack.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "typescript": "5.9.3",
+    "@types/three": "0.180.0"
+  }
+}

@@ -1,0 +1,7 @@
+﻿android
+desktop
+guardioes-do-planeta-0.2.2-android16.apk
+guardioes-ios-projeto.zip
+guardioes-itch.zip
+guardioes-linux-browser.deb
+guardioes-macos-browser.zip

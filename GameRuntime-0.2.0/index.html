@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#102b37"/><title>Guardiões do Planeta</title></head><body>
+<div id="boot-status" style="position:fixed;inset:0;display:grid;place-items:center;background:#103845;color:#fff;font:18px Arial;z-index:20">Carregando a expedição…</div>
+<script>
+window.addEventListener('error',function(e){
+  if(!window.gameReady && (e.message || e.target instanceof HTMLScriptElement)){
+    var s=document.getElementById('boot-status');
+    if(s)s.textContent='Não foi possível iniciar o jogo. Verifique o servidor local e recarregue a página.';
+  }
+},true);
+</script>
+<div id="app"></div><script type="module" src="/src/launcher.ts"></script></body></html>

@@ -1,0 +1,1 @@
+export const habitatNames=['Costa Esmeralda','Floresta Nebulosa','Dunas de Âmbar','Cidade Jardim','Oceano Coral','Geleiras Aurora','Rio das Bromélias','Savana Dourada','Arquipélago Lunar','Metrópole das Colinas','Recife Luminoso','Montanhas de Cristal'];

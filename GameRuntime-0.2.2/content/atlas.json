@@ -1,0 +1,14 @@
+[
+ {"name":"Costa Esmeralda","note":"A faixa entre o mar e a terra abriga animais adaptados às marés. Observe as mudanças na linha d’água."},
+ {"name":"Floresta Nebulosa","note":"A umidade da neblina favorece musgos e epífitas. A copa da floresta abriga diferentes comunidades."},
+ {"name":"Dunas de Âmbar","note":"O vento transporta grãos e modifica as dunas. A vegetação ajuda a estabilizar parte da areia."},
+ {"name":"Cidade Jardim","note":"Árvores urbanas oferecem sombra e ajudam a reduzir o calor nas ruas."},
+ {"name":"Oceano Coral","note":"Recifes oferecem abrigo a muitos organismos. A qualidade da água influencia sua saúde."},
+ {"name":"Geleiras Aurora","note":"Geleiras são massas de gelo que se movem lentamente sob o próprio peso."},
+ {"name":"Rio das Bromélias","note":"Rios transportam água e sedimentos. A vegetação das margens ajuda a conter a erosão."},
+ {"name":"Savana Dourada","note":"A savana combina gramíneas e árvores espaçadas. A chuva varia ao longo do ano."},
+ {"name":"Arquipélago Lunar","note":"Ilhas próximas podem compartilhar espécies, mas a distância também favorece diferenças."},
+ {"name":"Metrópole das Colinas","note":"A permeabilidade do solo urbano influencia o caminho da água da chuva."},
+ {"name":"Recife Luminoso","note":"Alguns organismos marinhos produzem luz. Outros refletem a luz disponível."},
+ {"name":"Montanhas de Cristal","note":"Temperatura e altitude influenciam a formação e a permanência da neve."}
+]
